@@ -91,6 +91,21 @@ body.dark .li-msg{color:#e0a07e}
 .icon-btn{background:none;border:0;cursor:pointer;color:var(--ink);width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:12px;transition:.2s}
 .icon-btn:hover{background:var(--green-soft)}
 .topbar .title{display:flex;align-items:center;gap:8px;font-family:'Cinzel';font-size:1.25rem;font-weight:600;color:var(--green-mid)}
+html,body{touch-action:manipulation}
+.updbar{position:absolute;left:0;right:0;top:0;z-index:60;display:none;align-items:center;justify-content:center;gap:12px;padding:10px 16px;background:var(--gold);color:#1a1205;font-size:.92rem;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.updbar.show{display:flex}
+.updbar button{background:#1a1205;color:#fff;border:0;border-radius:999px;padding:6px 14px;font-size:.9rem;cursor:pointer;flex-shrink:0}
+.modal-bg{position:absolute;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(15,20,12,.55);padding:20px}
+.modal-bg.show{display:flex}
+.modal{background:var(--card);color:var(--ink);border-radius:18px;max-width:92%;width:360px;max-height:86%;overflow:auto;box-shadow:0 18px 50px rgba(0,0,0,.35);border:1px solid var(--line)}
+.modal-h{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 8px}
+.modal-h h3{font-family:'Cinzel';color:var(--green-mid);font-size:1.15rem;margin:0}
+.modal-b{padding:4px 18px 8px}
+.help-step{margin:12px 0}
+.help-step b{color:var(--green-mid)}
+.help-step p{margin:3px 0 0;font-size:.95rem;line-height:1.45}
+.help-note{margin-top:14px;padding:10px 12px;background:var(--green-soft);border-radius:12px;font-size:.88rem;line-height:1.4}
+.modal-f{padding:10px 18px 18px;text-align:center}
 .hero{position:relative;height:230px;margin:0 16px;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
 .hero svg{width:100%;height:100%;display:block}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
@@ -276,7 +291,10 @@ textarea.inp{resize:vertical;min-height:70px;line-height:1.4}
     <div class="topbar">
       <button class="icon-btn" onclick="openDrawer()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
       <div class="title"><span style="color:var(--gold)">✟</span> Devocional</div>
-      <button class="icon-btn" onclick="toast('Você está em dia com as leituras 🔔')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
+      <div style="display:flex;align-items:center;gap:2px">
+        <button class="icon-btn" onclick="openHelp()" title="Ajuda — como usar o app" aria-label="Ajuda"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.82 1c0 2-3 2.5-3 4.5"/><line x1="12" y1="17.5" x2="12" y2="17.5"/></svg></button>
+        <button class="icon-btn" onclick="toast('Você está em dia com as leituras 🔔')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
+      </div>
     </div>
     <div class="scroll">
       <div class="hero" id="hero">
@@ -421,10 +439,33 @@ textarea.inp{resize:vertical;min-height:70px;line-height:1.4}
       <a onclick="closeDrawer();go('dev')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Devocional de Hoje</a>
       <a class="admin-only" id="nav-admin" onclick="closeDrawer();go('admin')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8 2 2 0 1 1-2.8 2.8 1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0 1.6 1.6 0 0 0-2.6-1.1 2 2 0 1 1-2.8-2.8A1.6 1.6 0 0 0 3 13.6a2 2 0 1 1 0-4A1.6 1.6 0 0 0 4.6 7a2 2 0 1 1 2.8-2.8A1.6 1.6 0 0 0 10 3V3a2 2 0 1 1 4 0 1.6 1.6 0 0 0 2.6 1.1 2 2 0 1 1 2.8 2.8A1.6 1.6 0 0 0 21 10z"/></svg> Administração</a>
       <a onclick="closeDrawer();toggleDark()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg> Alternar Tema</a>
+      <a onclick="closeDrawer();openHelp()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.82 1c0 2-3 2.5-3 4.5"/><line x1="12" y1="17.5" x2="12" y2="17.5"/></svg> Como usar o app</a>
+      <a onclick="closeDrawer();doUpdate()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg> Atualizar aplicativo</a>
       <a onclick="closeDrawer();doLogout()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg> Sair</a>
     </nav>
-    <div class="foot">Igreja Vidas · v1.3</div>
+    <div class="foot">Igreja Vidas · v<span id="foot-ver">1.4</span></div>
   </aside>
+
+  <!-- BARRA DE ATUALIZAÇÃO -->
+  <div class="updbar" id="updbar">
+    <span>✨ Nova versão disponível.</span>
+    <button onclick="doUpdate()">Atualizar agora</button>
+  </div>
+
+  <!-- AJUDA -->
+  <div class="modal-bg" id="help-modal" onclick="if(event.target===this)closeHelp()">
+    <div class="modal">
+      <div class="modal-h"><h3>Como usar o Devocional</h3><button class="icon-btn" onclick="closeHelp()" aria-label="Fechar">✕</button></div>
+      <div class="modal-b">
+        <div class="help-step"><b>1. Leia o dia</b><p>Toque em <b>“Ir para o Devocional”</b> na tela inicial para abrir a mensagem de hoje.</p></div>
+        <div class="help-step"><b>2. Mude de dia</b><p>Use <b>“Dia anterior”</b> e <b>“Dia seguinte”</b> na parte de baixo. Para ir a uma data específica, toque no ícone de <b>calendário</b> no topo.</p></div>
+        <div class="help-step"><b>3. Abra um mês</b><p>Em <b>“Temas dos Meses”</b>, toque em qualquer mês para abrir o devocional já naquele mês.</p></div>
+        <div class="help-step"><b>4. Recursos de leitura</b><p><b>“Ouvir”</b> lê o texto em voz alta · <b>“Compartilhar”</b> envia a alguém · <b>“Aumentar Fonte”</b> amplia as letras · <b>“Modo Escuro”</b> para ler à noite.</p></div>
+        <div class="help-note">🔒 Suas anotações ficam salvas apenas na sua conta. A Igreja Vidas não compartilha seus dados com terceiros.</div>
+      </div>
+      <div class="modal-f"><button class="btn btn-primary" onclick="closeHelp()">Entendi</button></div>
+    </div>
+  </div>
 
   <div class="toast" id="toast"></div>
   <div class="loader hide" id="loader"><div class="ld">✟</div></div>
@@ -443,6 +484,8 @@ const MONTHS_PT=['janeiro','fevereiro','março','abril','maio','junho','julho','
 const MONTH_ABBR=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
 const DEFAULT_MONTHS=[{em:'🌱',t:'Um novo começo',r:'João 1:1-5'},{em:'❤️',t:'Amor que transforma',r:'1 João 4:7-11'},{em:'🌿',t:'Crescendo em Cristo',r:'Colossenses 2:6-7'},{em:'👑',t:'Propósitos do Reino',r:'Mateus 6:33'},{em:'🔥',t:'Avivamento',r:'Atos 2:1-4'},{em:'🕊️',t:'Paz que excede',r:'Filipenses 4:7'},{em:'💧',t:'Água viva',r:'João 4:14'},{em:'⚓',t:'Esperança firme',r:'Hebreus 6:19'},{em:'🌾',t:'Tempo de colheita',r:'Gálatas 6:9'},{em:'🛡️',t:'A armadura de Deus',r:'Efésios 6:11'},{em:'🙏',t:'Gratidão',r:'1 Tess. 5:18'},{em:'✨',t:'Emanuel conosco',r:'Mateus 1:23'}];
 
+const APP_VERSION='1.4';
+const ANO_DEV=2027;   // ano do devocional (usado ao abrir um mês pela tela inicial)
 let sb=null, session=null, me=null, isAdmin=false, signupMode=false;
 let state={date:new Date(), theme:'light', fontStep:0, home:{}, dev:null};
 
@@ -466,6 +509,9 @@ function loading(on){document.getElementById('loader').classList.toggle('hide',!
   await handleSession(data.session);
   sb.auth.onAuthStateChange((_e,s)=>{ if((s&&!session)||(!s&&session)) handleSession(s); });
 })();
+
+try{ document.getElementById('foot-ver').textContent=APP_VERSION; }catch(e){}
+setTimeout(checkUpdate, 3000);
 
 async function handleSession(s){
   session=s;
@@ -538,6 +584,25 @@ function closeDrawer(){document.getElementById('drawer').classList.remove('show'
 function toggleDark(){state.theme=state.theme==='light'?'dark':'light';document.body.classList.toggle('dark',state.theme==='dark');document.getElementById('dark-lbl').textContent=state.theme==='dark'?'Modo Claro':'Modo Escuro';toast(state.theme==='dark'?'Modo escuro 🌙':'Modo claro ☀️')}
 const FS=[1,1.12,1.26,1.4];function cycleFont(){state.fontStep=(state.fontStep+1)%FS.length;document.getElementById('phone').style.setProperty('--fs',FS[state.fontStep]);toast('Fonte: '+Math.round(FS[state.fontStep]*100)+'%')}
 
+/* ---------- abrir mês, ajuda e atualização ---------- */
+function openMonth(i){ state.date=new Date(ANO_DEV, i, 1); speechSynthesis.cancel(); go('dev'); }
+function openHelp(){ document.getElementById('help-modal').classList.add('show'); }
+function closeHelp(){ document.getElementById('help-modal').classList.remove('show'); }
+async function checkUpdate(){
+  try{
+    const r=await fetch(location.pathname+'?_ck='+Date.now(),{cache:'no-store'});
+    if(!r.ok) return;
+    const t=await r.text();
+    const m=t.match(/APP_VERSION\s*=\s*'([\d.]+)'/);
+    if(m && m[1] && m[1]!==APP_VERSION){ document.getElementById('updbar').classList.add('show'); }
+  }catch(e){}
+}
+async function doUpdate(){
+  try{ if('serviceWorker' in navigator){ const rs=await navigator.serviceWorker.getRegistrations(); for(const r of rs){ try{await r.unregister();}catch(e){} } } }catch(e){}
+  try{ if('caches' in window){ const ks=await caches.keys(); await Promise.all(ks.map(k=>caches.delete(k))); } }catch(e){}
+  location.replace(location.pathname+'?v='+Date.now());
+}
+
 /* ---------- HOME data ---------- */
 async function loadHome(){
   const {data}=await sb.from('config_home').select('*');
@@ -562,7 +627,7 @@ function renderHome(){
   if(h.capa){ himg.onerror=()=>{himg.style.display='none';hsvg.style.display='block'}; himg.src=h.capa; himg.style.display='block'; hsvg.style.display='none'; }
   else { himg.style.display='none'; hsvg.style.display='block'; }
   const w=document.getElementById('h-months');w.innerHTML='';
-  h.months.forEach((m,i)=>{const e=document.createElement('div');e.className='month';e.innerHTML='<div class="m">'+MONTH_ABBR[i]+'</div><div class="em">'+(m.em||'📖')+'</div><div class="t">'+esc(m.t)+'</div><div class="r">'+esc(m.r)+'</div>';e.onclick=()=>toast((m.t||'Mês')+(m.r?' — '+m.r:''));w.appendChild(e)});
+  h.months.forEach((m,i)=>{const e=document.createElement('div');e.className='month';e.innerHTML='<div class="m">'+MONTH_ABBR[i]+'</div><div class="em">'+(m.em||'📖')+'</div><div class="t">'+esc(m.t)+'</div><div class="r">'+esc(m.r)+'</div>';e.onclick=()=>openMonth(i);w.appendChild(e)});
 }
 
 /* ---------- DEVOTIONAL ---------- */
