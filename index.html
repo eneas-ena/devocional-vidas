@@ -293,7 +293,7 @@ textarea.inp{resize:vertical;min-height:70px;line-height:1.4}
       <div class="title"><span style="color:var(--gold)">✟</span> Devocional</div>
       <div style="display:flex;align-items:center;gap:2px">
         <button class="icon-btn" onclick="openHelp()" title="Ajuda — como usar o app" aria-label="Ajuda"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.82 1c0 2-3 2.5-3 4.5"/><line x1="12" y1="17.5" x2="12" y2="17.5"/></svg></button>
-        <button class="icon-btn" onclick="toast('Você está em dia com as leituras 🔔')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
+        <button class="icon-btn" onclick="tocarSino()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
       </div>
     </div>
     <div class="scroll">
@@ -324,7 +324,7 @@ textarea.inp{resize:vertical;min-height:70px;line-height:1.4}
         <button onclick="toggleDark()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="dark-lbl">Modo Escuro</span></button>
         <button onclick="cycleFont()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19l5-13 5 13M6 14h6"/><path d="M16 19l3-8 3 8M17.5 16h3"/></svg>Aumentar Fonte</button>
       </div>
-      <div class="cta"><button class="btn btn-primary" onclick="go('dev')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Ir para o Devocional <span style="margin-left:auto">›</span></button></div>
+      <div class="cta"><button class="btn btn-primary" onclick="irHoje()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Ir para o Devocional <span style="margin-left:auto">›</span></button></div>
     </div>
   </section>
 
@@ -436,14 +436,14 @@ textarea.inp{resize:vertical;min-height:70px;line-height:1.4}
     <div class="dh"><div class="lg">✟</div><div class="nm" id="dr-name">Igreja Vidas</div><div class="em" id="dr-email"></div></div>
     <nav>
       <a onclick="closeDrawer();go('home')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Início</a>
-      <a onclick="closeDrawer();go('dev')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Devocional de Hoje</a>
+      <a onclick="closeDrawer();irHoje()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Devocional de Hoje</a>
       <a class="admin-only" id="nav-admin" onclick="closeDrawer();go('admin')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8 2 2 0 1 1-2.8 2.8 1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0 1.6 1.6 0 0 0-2.6-1.1 2 2 0 1 1-2.8-2.8A1.6 1.6 0 0 0 3 13.6a2 2 0 1 1 0-4A1.6 1.6 0 0 0 4.6 7a2 2 0 1 1 2.8-2.8A1.6 1.6 0 0 0 10 3V3a2 2 0 1 1 4 0 1.6 1.6 0 0 0 2.6 1.1 2 2 0 1 1 2.8 2.8A1.6 1.6 0 0 0 21 10z"/></svg> Administração</a>
       <a onclick="closeDrawer();toggleDark()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg> Alternar Tema</a>
       <a onclick="closeDrawer();openHelp()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.82 1c0 2-3 2.5-3 4.5"/><line x1="12" y1="17.5" x2="12" y2="17.5"/></svg> Como usar o app</a>
       <a onclick="closeDrawer();doUpdate()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg> Atualizar aplicativo</a>
       <a onclick="closeDrawer();doLogout()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg> Sair</a>
     </nav>
-    <div class="foot">Igreja Vidas · v<span id="foot-ver">1.4</span></div>
+    <div class="foot">Igreja Vidas · v<span id="foot-ver">1.5</span></div>
   </aside>
 
   <!-- BARRA DE ATUALIZAÇÃO -->
@@ -484,8 +484,10 @@ const MONTHS_PT=['janeiro','fevereiro','março','abril','maio','junho','julho','
 const MONTH_ABBR=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
 const DEFAULT_MONTHS=[{em:'🌱',t:'Um novo começo',r:'João 1:1-5'},{em:'❤️',t:'Amor que transforma',r:'1 João 4:7-11'},{em:'🌿',t:'Crescendo em Cristo',r:'Colossenses 2:6-7'},{em:'👑',t:'Propósitos do Reino',r:'Mateus 6:33'},{em:'🔥',t:'Avivamento',r:'Atos 2:1-4'},{em:'🕊️',t:'Paz que excede',r:'Filipenses 4:7'},{em:'💧',t:'Água viva',r:'João 4:14'},{em:'⚓',t:'Esperança firme',r:'Hebreus 6:19'},{em:'🌾',t:'Tempo de colheita',r:'Gálatas 6:9'},{em:'🛡️',t:'A armadura de Deus',r:'Efésios 6:11'},{em:'🙏',t:'Gratidão',r:'1 Tess. 5:18'},{em:'✨',t:'Emanuel conosco',r:'Mateus 1:23'}];
 
-const APP_VERSION='1.4';
+const APP_VERSION='1.5';
 const ANO_DEV=2027;   // ano do devocional (usado ao abrir um mês pela tela inicial)
+const DEV_INICIO=new Date(2027,0,1), DEV_FIM=new Date(2027,11,31,23,59,59);
+function hojeDev(){ const d=new Date(); d.setHours(0,0,0,0); if(d<DEV_INICIO) return new Date(2027,0,1); if(d>DEV_FIM) return new Date(2027,11,31); return d; }
 let sb=null, session=null, me=null, isAdmin=false, signupMode=false;
 let state={date:new Date(), theme:'light', fontStep:0, home:{}, dev:null};
 
@@ -551,7 +553,7 @@ async function submitAuth(){
       const nome=document.getElementById('li-name').value.trim();
       const {data,error}=await sb.auth.signUp({email,password:pass,options:{data:{nome}}});
       if(error) throw error;
-      if(!data.session){ msg.style.color=''; msg.textContent='Conta criada! Verifique seu e-mail para confirmar e depois entre.'; toggleMode(); }
+      if(!data.session){ toggleMode(); const mm=document.getElementById('li-msg'); mm.style.color=''; mm.textContent='Conta criada! Verifique seu e-mail para confirmar e depois entre.'; }
     }else{
       const {error}=await sb.auth.signInWithPassword({email,password:pass});
       if(error) throw error;
@@ -571,7 +573,8 @@ async function doGoogle(){
 }
 
 /* ---------- navigation ---------- */
-function go(id){
+async function go(id){
+  await flushNote();
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   document.querySelector('#'+id+' .scroll')?.scrollTo(0,0);
@@ -581,11 +584,25 @@ function go(id){
 }
 function openDrawer(){document.getElementById('drawer').classList.add('show');document.getElementById('drawer-bg').classList.add('show')}
 function closeDrawer(){document.getElementById('drawer').classList.remove('show');document.getElementById('drawer-bg').classList.remove('show')}
-function toggleDark(){state.theme=state.theme==='light'?'dark':'light';document.body.classList.toggle('dark',state.theme==='dark');document.getElementById('dark-lbl').textContent=state.theme==='dark'?'Modo Claro':'Modo Escuro';toast(state.theme==='dark'?'Modo escuro 🌙':'Modo claro ☀️')}
-const FS=[1,1.12,1.26,1.4];function cycleFont(){state.fontStep=(state.fontStep+1)%FS.length;document.getElementById('phone').style.setProperty('--fs',FS[state.fontStep]);toast('Fonte: '+Math.round(FS[state.fontStep]*100)+'%')}
+function toggleDark(){state.theme=state.theme==='light'?'dark':'light';document.body.classList.toggle('dark',state.theme==='dark');document.getElementById('dark-lbl').textContent=state.theme==='dark'?'Modo Claro':'Modo Escuro';try{localStorage.setItem('dev_theme',state.theme)}catch(e){}toast(state.theme==='dark'?'Modo escuro 🌙':'Modo claro ☀️')}
+const FS=[1,1.12,1.26,1.4];function cycleFont(){state.fontStep=(state.fontStep+1)%FS.length;document.getElementById('phone').style.setProperty('--fs',FS[state.fontStep]);try{localStorage.setItem('dev_font',state.fontStep)}catch(e){}toast('Fonte: '+Math.round(FS[state.fontStep]*100)+'%')}
+function restorePrefs(){
+  try{ if(localStorage.getItem('dev_theme')==='dark'){ state.theme='dark'; document.body.classList.add('dark'); const l=document.getElementById('dark-lbl'); if(l) l.textContent='Modo Claro'; } }catch(e){}
+  try{ const f=parseInt(localStorage.getItem('dev_font')); if(!isNaN(f)&&f>=0&&f<FS.length){ state.fontStep=f; document.getElementById('phone').style.setProperty('--fs',FS[f]); } }catch(e){}
+}
+restorePrefs();
 
 /* ---------- abrir mês, ajuda e atualização ---------- */
-function openMonth(i){ state.date=new Date(ANO_DEV, i, 1); speechSynthesis.cancel(); go('dev'); }
+async function openMonth(i){ await flushNote(); state.date=new Date(ANO_DEV, i, 1); speechSynthesis.cancel(); go('dev'); }
+function irHoje(){ state.date=hojeDev(); speechSynthesis.cancel(); go('dev'); }
+function tocarSino(){
+  const h=new Date(); h.setHours(0,0,0,0);
+  let m;
+  if(h<DEV_INICIO) m='O Devocional 2027 começa em 1º de janeiro. Prepare o coração! 🌅';
+  else if(h>DEV_FIM) m='O Devocional 2027 foi concluído. Que Deus continue te abençoando! 🙏';
+  else m='Devocional de hoje disponível — Dia '+dayOfYear(h)+' do ano 📖';
+  toast(m);
+}
 function openHelp(){ document.getElementById('help-modal').classList.add('show'); }
 function closeHelp(){ document.getElementById('help-modal').classList.remove('show'); }
 async function checkUpdate(){
@@ -645,7 +662,9 @@ async function renderDev(){
   if(an) note=an.conteudo||'';
   const body=document.getElementById('d-body');
   let html='';
-  if(!dev){ html+='<div class="empty-note">Ainda não há devocional cadastrado para esta data.'+(isAdmin?' Você pode cadastrá-lo na área de Administração.':'')+'</div>'; }
+  const hojeReal=new Date(); hojeReal.setHours(0,0,0,0);
+  if(hojeReal<DEV_INICIO){ html+='<div class="empty-note">📅 O Devocional 2027 começa em 1º de janeiro. Você pode folhear os dias à vontade — abaixo está uma prévia.</div>'; }
+  if(!dev){ html+='<div class="empty-note">'+(state.date<DEV_INICIO?'O conteúdo deste devocional começa em 1º de janeiro de 2027.':'Ainda não há devocional cadastrado para esta data.')+(isAdmin?' Você pode cadastrá-lo na área de Administração.':'')+'</div>'; }
   const cards=[
     {ic:'#3f6fb0',svg:'<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',h:'Texto Bíblico',sub:dev&&dev.texto_ref,p:dev&&dev.texto},
     {ic:'#8a9b5e',svg:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 0 7-2 9.5"/><path d="M5 21c.5-4.5 2.5-8 7-10"/>',h:'Meditação',p:dev&&dev.meditacao},
@@ -657,7 +676,7 @@ async function renderDev(){
     html+='<div class="dcard" onclick="toggleCard('+i+')" id="dc'+i+'"><div class="ico" style="background:'+c.ic+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">'+c.svg+'</svg></div><div class="c"><h4>'+c.h+'<span class="chev">›</span></h4>'+(c.sub?'<div class="sub">'+esc(c.sub)+'</div>':'')+'<p>'+esc(txt.length>72?txt.slice(0,72).trim()+'…':txt)+'</p><div class="full">'+esc(txt)+'</div></div></div>';
   });
   // observações (editável)
-  html+='<div class="dcard" style="cursor:default" onclick="event.stopPropagation()"><div class="ico" style="background:#caa15c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 20h9M16.5 3.5a2 2 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><div class="c"><h4>Observações diárias</h4><textarea class="note-area" id="note-in" placeholder="Escreva aqui suas reflexões e pedidos de oração..." oninput="noteDirty()">'+esc(note)+'</textarea><div class="note-status" id="note-st">Salvo automaticamente</div></div></div>';
+  html+='<div class="dcard" style="cursor:default" onclick="event.stopPropagation()"><div class="ico" style="background:#caa15c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 20h9M16.5 3.5a2 2 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><div class="c"><h4>Observações diárias</h4><textarea class="note-area" id="note-in" data-data="'+ymd(d)+'" placeholder="Escreva aqui suas reflexões e pedidos de oração..." oninput="noteDirty()">'+esc(note)+'</textarea><div class="note-status" id="note-st">Salvo automaticamente</div></div></div>';
   // leitura anual
   if(dev&&dev.leitura_anual){
     const pct=Math.min(99,Math.round(dayOfYear(d)/3.65));
@@ -666,20 +685,25 @@ async function renderDev(){
   body.innerHTML=html;
 }
 function toggleCard(i){document.getElementById('dc'+i)?.classList.toggle('open')}
-let noteTimer;
+let noteTimer=null;
 function noteDirty(){
   document.getElementById('note-st').textContent='Salvando…';
   clearTimeout(noteTimer);
   noteTimer=setTimeout(saveNote,900);
 }
 async function saveNote(){
-  const v=document.getElementById('note-in').value;
-  const {error}=await sb.from('anotacoes').upsert({user_id:session.user.id,data:ymd(state.date),conteudo:v,atualizado_em:new Date().toISOString()},{onConflict:'user_id,data'});
-  document.getElementById('note-st').textContent=error?'Erro ao salvar':'Salvo ✓';
+  const el=document.getElementById('note-in'); if(!el) return;
+  const v=el.value; const dia=el.dataset.data||ymd(state.date);
+  const {error}=await sb.from('anotacoes').upsert({user_id:session.user.id,data:dia,conteudo:v,atualizado_em:new Date().toISOString()},{onConflict:'user_id,data'});
+  // só atualiza o aviso se o mesmo campo (mesmo dia) ainda estiver na tela
+  const st=document.getElementById('note-st');
+  if(st && document.getElementById('note-in')===el){ st.textContent=error?'Erro ao salvar':'Salvo ✓'; }
 }
-function changeDay(n){state.date=new Date(state.date.getTime()+n*864e5);speechSynthesis.cancel();renderDev()}
+// garante que qualquer anotação pendente seja gravada ANTES de trocar de dia/tela
+async function flushNote(){ if(noteTimer){ clearTimeout(noteTimer); noteTimer=null; await saveNote(); } }
+async function changeDay(n){ await flushNote(); state.date=new Date(state.date.getTime()+n*864e5); speechSynthesis.cancel(); renderDev(); }
 function openDateJump(){const inp=document.getElementById('d-jump');inp.value=ymd(state.date);if(inp.showPicker){try{inp.showPicker();return;}catch(e){}}inp.click();}
-function jumpDate(v){if(!v)return;const p=v.split('-').map(Number);state.date=new Date(p[0],p[1]-1,p[2]);speechSynthesis.cancel();renderDev();}
+async function jumpDate(v){ if(!v)return; await flushNote(); const p=v.split('-').map(Number); state.date=new Date(p[0],p[1]-1,p[2]); speechSynthesis.cancel(); renderDev(); }
 async function shareDev(){
   const d=state.date,v=state.dev;
   if(!v){toast('Sem devocional para compartilhar nesta data.');return;}

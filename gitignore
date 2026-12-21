@@ -1,0 +1,17 @@
+# ===== NUNCA enviar para o GitHub =====
+
+# Credenciais (segredos) — login Google, chaves, tokens
+client_secret*.json
+*secret*.json
+*.key
+.env
+.env.*
+
+# Material pesado de treinamento (vídeos das aulas)
+TREINAMENTO/
+*.mp4
+*.mov
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
