@@ -266,9 +266,11 @@ textarea.inp{resize:vertical;min-height:70px;line-height:1.4}
         <path d="M113 40c17-10 51-9 67-4M113 52c17-10 51-9 67-4M113 64c17-10 51-9 67-4" stroke="#ddd3b6" stroke-width="1.2"/>
         <path d="M105 8v22M97 16h16" stroke="#6c773f" stroke-width="3.5" stroke-linecap="round"/>
       </svg>
+      <div id="li-sub" style="text-align:center;color:var(--ink-soft);font-size:1.05rem;margin:-2px 0 12px">Entre na sua conta</div>
       <div id="li-name-field" class="field" style="display:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input id="li-name" type="text" placeholder="Seu nome"></div>
       <div class="field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg><input id="li-email" type="email" placeholder="E-mail" autocomplete="email"></div>
       <div class="field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><input id="li-pass" type="password" placeholder="Senha" autocomplete="current-password"><span class="eye" onclick="togglePass()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span></div>
+      <div id="li-pass2-field" class="field" style="display:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><input id="li-pass2" type="password" placeholder="Confirme a senha" autocomplete="new-password"></div>
       <div class="li-msg" id="li-msg"></div>
       <button class="btn btn-primary" id="li-btn" onclick="submitAuth()">Entrar</button>
       <div class="or">OU</div>
@@ -457,7 +459,7 @@ textarea.inp{resize:vertical;min-height:70px;line-height:1.4}
       <a onclick="closeDrawer();doUpdate()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg> Atualizar aplicativo</a>
       <a onclick="closeDrawer();doLogout()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg> Sair</a>
     </nav>
-    <div class="foot">Igreja Vidas · v<span id="foot-ver">1.7</span></div>
+    <div class="foot">Igreja Vidas · v<span id="foot-ver">1.8</span></div>
   </aside>
 
   <!-- BARRA DE ATUALIZAÇÃO -->
@@ -498,7 +500,7 @@ const MONTHS_PT=['janeiro','fevereiro','março','abril','maio','junho','julho','
 const MONTH_ABBR=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
 const DEFAULT_MONTHS=[{em:'🌱',t:'Um novo começo',r:'João 1:1-5'},{em:'❤️',t:'Amor que transforma',r:'1 João 4:7-11'},{em:'🌿',t:'Crescendo em Cristo',r:'Colossenses 2:6-7'},{em:'👑',t:'Propósitos do Reino',r:'Mateus 6:33'},{em:'🔥',t:'Avivamento',r:'Atos 2:1-4'},{em:'🕊️',t:'Paz que excede',r:'Filipenses 4:7'},{em:'💧',t:'Água viva',r:'João 4:14'},{em:'⚓',t:'Esperança firme',r:'Hebreus 6:19'},{em:'🌾',t:'Tempo de colheita',r:'Gálatas 6:9'},{em:'🛡️',t:'A armadura de Deus',r:'Efésios 6:11'},{em:'🙏',t:'Gratidão',r:'1 Tess. 5:18'},{em:'✨',t:'Emanuel conosco',r:'Mateus 1:23'}];
 
-const APP_VERSION='1.7';
+const APP_VERSION='1.8';
 const ANO_DEV=2027;   // ano do devocional (usado ao abrir um mês pela tela inicial)
 const DEV_INICIO=new Date(2027,0,1), DEV_FIM=new Date(2027,11,31,23,59,59);
 function hojeDev(){ const d=new Date(); d.setHours(0,0,0,0); if(d<DEV_INICIO) return new Date(2027,0,1); if(d>DEV_FIM) return new Date(2027,11,31); return d; }
@@ -529,6 +531,12 @@ function loading(on){document.getElementById('loader').classList.toggle('hide',!
 try{ document.getElementById('foot-ver').textContent=APP_VERSION; }catch(e){}
 setTimeout(checkUpdate, 3000);
 
+// vindo da página de pagamento: abre direto no modo Cadastro, com o e-mail já preenchido
+try{
+  const novo=new URLSearchParams(location.search).get('novo');
+  if(novo){ setMode(true); if(novo!=='1'){ const ie=document.getElementById('li-email'); if(ie) ie.value=decodeURIComponent(novo); } }
+}catch(e){}
+
 async function handleSession(s){
   session=s;
   if(!s){ go('login'); return; }
@@ -549,13 +557,17 @@ async function handleSession(s){
 
 /* ---------- auth ---------- */
 function togglePass(){const i=document.getElementById('li-pass');i.type=i.type==='password'?'text':'password'}
-function toggleMode(){
-  signupMode=!signupMode;
-  document.getElementById('li-name-field').style.display=signupMode?'flex':'none';
-  document.getElementById('li-btn').textContent=signupMode?'Cadastrar':'Entrar';
-  document.getElementById('li-toggle').innerHTML=signupMode?'Já tem conta? <b onclick="toggleMode()">Entrar</b>':'Não tem conta? <b onclick="toggleMode()">Cadastre-se</b>';
+function setMode(on){
+  signupMode=on;
+  document.getElementById('li-name-field').style.display=on?'flex':'none';
+  document.getElementById('li-pass2-field').style.display=on?'flex':'none';
+  document.getElementById('li-btn').textContent=on?'Criar minha conta':'Entrar';
+  document.getElementById('li-sub').textContent=on?'Crie sua conta para acessar o devocional':'Entre na sua conta';
+  document.getElementById('li-pass').setAttribute('placeholder', on?'Crie uma senha (mín. 6)':'Senha');
+  document.getElementById('li-toggle').innerHTML=on?'Já tem conta? <b onclick="toggleMode()">Entrar</b>':'Não tem conta? <b onclick="toggleMode()">Cadastre-se</b>';
   document.getElementById('li-msg').textContent='';
 }
+function toggleMode(){ setMode(!signupMode); }
 async function submitAuth(){
   const email=document.getElementById('li-email').value.trim();
   const pass=document.getElementById('li-pass').value;
@@ -565,6 +577,9 @@ async function submitAuth(){
   btn.disabled=true; msg.textContent='';
   try{
     if(signupMode){
+      const pass2=document.getElementById('li-pass2').value;
+      if(pass.length<6){ msg.textContent='A senha precisa ter ao menos 6 caracteres.'; return; }
+      if(pass!==pass2){ msg.textContent='As duas senhas não são iguais. Digite a mesma senha nos dois campos.'; return; }
       const nome=document.getElementById('li-name').value.trim();
       const {data,error}=await sb.auth.signUp({email,password:pass,options:{data:{nome}}});
       if(error) throw error;

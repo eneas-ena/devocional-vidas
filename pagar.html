@@ -43,8 +43,13 @@
   <div class="card ok" id="ok">
     <div class="ic">✅</div>
     <h2>Pagamento recebido!</h2>
-    <p>Em instantes você receberá um e-mail com seu acesso.<br>Seu acesso já está sendo liberado para o e-mail que você usou.</p>
-    <a class="btn" style="display:inline-block;text-decoration:none" href="https://eneas-ena.github.io/devocional-vidas/">Abrir o Devocional</a>
+    <p style="text-align:left;margin-bottom:4px">Seu acesso já está liberado. Falta só <b>criar sua senha</b> para entrar:</p>
+    <ol style="text-align:left;line-height:1.55;padding-left:22px;margin:6px 0 18px">
+      <li>Toque no botão abaixo para abrir o app.</li>
+      <li>Crie sua conta usando <b>este mesmo e-mail</b>:<br><b id="ok-email">o que você usou</b></li>
+      <li>Escolha uma senha, confirme, e pronto — você já entra.</li>
+    </ol>
+    <a class="btn" id="ok-btn" style="display:inline-block;text-decoration:none" href="https://eneas-ena.github.io/devocional-vidas/?novo=1">Criar minha conta no app</a>
   </div>
 
   <!-- FORMULÁRIO DE PAGAMENTO -->
@@ -97,10 +102,13 @@
   }
   carregarConfig();
 
+  const APP_URL = 'https://eneas-ena.github.io/devocional-vidas/';
   // mostra a tela de sucesso quando a pessoa volta do pagamento
   if (new URLSearchParams(location.search).has('pago')) {
     document.getElementById('form-area').style.display = 'none';
     document.getElementById('ok').style.display = 'block';
+    let em=''; try{ em = localStorage.getItem('dev_email') || ''; }catch(e){}
+    if (em){ document.getElementById('ok-email').textContent = em; document.getElementById('ok-btn').href = APP_URL + '?novo=' + encodeURIComponent(em); }
   }
 
   async function pagar(){
@@ -121,6 +129,7 @@
       });
       const data = await r.json().catch(()=>({}));
       if (!r.ok || !data.url){ throw new Error(data.error || 'Não foi possível gerar o pagamento.'); }
+      try{ localStorage.setItem('dev_email', email); }catch(e){}
       location.href = data.url;   // vai para a página de pagamento do InfinitePay
     }catch(e){
       msg.textContent = e.message || 'Erro ao gerar o pagamento. Tente de novo.';
