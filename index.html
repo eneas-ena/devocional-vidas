@@ -475,7 +475,7 @@ textarea.inp{resize:vertical;min-height:70px;line-height:1.4}
       <a onclick="closeDrawer();doUpdate()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg> Atualizar aplicativo</a>
       <a onclick="closeDrawer();doLogout()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg> Sair</a>
     </nav>
-    <div class="foot">Igreja Vidas · v<span id="foot-ver">1.9</span></div>
+    <div class="foot">Igreja Vidas · v<span id="foot-ver">2.0</span></div>
   </aside>
 
   <!-- BARRA DE ATUALIZAÇÃO -->
@@ -516,11 +516,11 @@ const MONTHS_PT=['janeiro','fevereiro','março','abril','maio','junho','julho','
 const MONTH_ABBR=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
 const DEFAULT_MONTHS=[{em:'🌱',t:'Um novo começo',r:'João 1:1-5'},{em:'❤️',t:'Amor que transforma',r:'1 João 4:7-11'},{em:'🌿',t:'Crescendo em Cristo',r:'Colossenses 2:6-7'},{em:'👑',t:'Propósitos do Reino',r:'Mateus 6:33'},{em:'🔥',t:'Avivamento',r:'Atos 2:1-4'},{em:'🕊️',t:'Paz que excede',r:'Filipenses 4:7'},{em:'💧',t:'Água viva',r:'João 4:14'},{em:'⚓',t:'Esperança firme',r:'Hebreus 6:19'},{em:'🌾',t:'Tempo de colheita',r:'Gálatas 6:9'},{em:'🛡️',t:'A armadura de Deus',r:'Efésios 6:11'},{em:'🙏',t:'Gratidão',r:'1 Tess. 5:18'},{em:'✨',t:'Emanuel conosco',r:'Mateus 1:23'}];
 
-const APP_VERSION='1.9';
+const APP_VERSION='2.0';
 const ANO_DEV=2027;   // ano do devocional (usado ao abrir um mês pela tela inicial)
 const DEV_INICIO=new Date(2027,0,1), DEV_FIM=new Date(2027,11,31,23,59,59);
 function hojeDev(){ const d=new Date(); d.setHours(0,0,0,0); if(d<DEV_INICIO) return new Date(2027,0,1); if(d>DEV_FIM) return new Date(2027,11,31); return d; }
-let sb=null, session=null, me=null, isAdmin=false, signupMode=false;
+let sb=null, session=null, me=null, isAdmin=false, signupMode=false, recoveryMode=false;
 let state={date:new Date(), theme:'light', fontStep:0, home:{}, dev:null, lidas:new Set()};
 
 function dayOfYear(d){const s=new Date(d.getFullYear(),0,0);return Math.floor((d-s)/864e5)}
@@ -538,16 +538,18 @@ function loading(on){document.getElementById('loader').classList.toggle('hide',!
     b.innerHTML='⚠ Falta configurar o app. Abra este arquivo num editor de texto e preencha SUPABASE_URL e SUPABASE_KEY no topo do bloco &lt;script&gt;.';
     return;
   }
+  // chegou pelo link de redefinição? captura ANTES de o Supabase limpar a URL
+  recoveryMode = location.hash.includes('type=recovery');
   sb=window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  // chegou pelo link de redefinição de senha? mostra a tela de nova senha
-  if(location.hash.includes('type=recovery')){
-    go('reset');
+  if(recoveryMode){
+    go('reset');            // fica na tela de nova senha; ignora o login automático
   }else{
     const {data}=await sb.auth.getSession();
     await handleSession(data.session);
   }
   sb.auth.onAuthStateChange((_e,s)=>{
-    if(_e==='PASSWORD_RECOVERY'){ go('reset'); return; }
+    if(_e==='PASSWORD_RECOVERY'){ recoveryMode=true; go('reset'); return; }
+    if(recoveryMode) return;  // em recuperação: não roteia para home até salvar a senha
     if((s&&!session)||(!s&&session)) handleSession(s);
   });
 })();
@@ -639,6 +641,7 @@ async function salvarNovaSenha(){
   const {error}=await sb.auth.updateUser({password:p1});
   if(error){ msg.textContent='Erro ao salvar: '+error.message; btn.disabled=false; return; }
   try{ history.replaceState(null,'',location.pathname); }catch(e){}
+  recoveryMode=false;   // libera o roteamento normal
   toast('Senha alterada! Você já está logado.');
   const {data}=await sb.auth.getSession();
   await handleSession(data.session);
