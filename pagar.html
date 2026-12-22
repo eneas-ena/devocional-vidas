@@ -52,6 +52,14 @@
     <a class="btn" id="ok-btn" style="display:inline-block;text-decoration:none" href="https://eneas-ena.github.io/devocional-vidas/?novo=1">Criar minha conta no app</a>
   </div>
 
+  <!-- JÁ TEM ACESSO -->
+  <div class="card ok" id="ja">
+    <div class="ic">✅</div>
+    <h2>Você já tem acesso!</h2>
+    <p>O e-mail <b id="ja-email"></b> já está liberado no Devocional. Não precisa pagar de novo — é só abrir o app e entrar com ele.</p>
+    <a class="btn" style="display:inline-block;text-decoration:none" href="https://eneas-ena.github.io/devocional-vidas/">Abrir o app e entrar</a>
+  </div>
+
   <!-- FORMULÁRIO DE PAGAMENTO -->
   <div id="form-area">
     <div class="card">
@@ -128,6 +136,13 @@
         body: JSON.stringify({ nome, email, telefone })
       });
       const data = await r.json().catch(()=>({}));
+      if (data.ja_ativo){
+        document.getElementById('ja-email').textContent = email;
+        document.getElementById('form-area').style.display = 'none';
+        document.getElementById('ja').style.display = 'block';
+        window.scrollTo(0,0);
+        return;
+      }
       if (!r.ok || !data.url){ throw new Error(data.error || 'Não foi possível gerar o pagamento.'); }
       try{ localStorage.setItem('dev_email', email); }catch(e){}
       location.href = data.url;   // vai para a página de pagamento do InfinitePay
