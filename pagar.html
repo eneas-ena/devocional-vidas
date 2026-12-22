@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Devocional Bíblico 2027 — Acesso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#f3eee1; --card:#fff; --green:#5f6f38; --green-mid:#4b5a2c; --gold:#b8902f; --ink:#2e2a1f; --ink-soft:#6b6553; --line:#e4dcc8; }
+  *{box-sizing:border-box; touch-action:manipulation}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;line-height:1.5}
+  .wrap{max-width:460px;margin:0 auto;padding:24px 18px 48px}
+  h1{font-family:'Cinzel',serif;color:var(--green-mid);font-size:1.7rem;text-align:center;margin:8px 0 2px}
+  .sub{text-align:center;color:var(--gold);font-weight:600;letter-spacing:.5px;margin-bottom:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.06);margin-bottom:18px}
+  .preco{text-align:center;font-family:'Cinzel',serif;color:var(--green);font-size:2rem;margin:4px 0}
+  .preco small{display:block;font-family:'Cormorant Garamond';font-size:1rem;color:var(--ink-soft);font-weight:500}
+  label{display:block;font-weight:600;color:var(--green-mid);margin:14px 0 4px;font-size:1rem}
+  input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:1.05rem;font-family:inherit;background:#fcfaf4}
+  input:focus{outline:none;border-color:var(--green)}
+  .btn{width:100%;margin-top:20px;padding:15px;border:0;border-radius:12px;background:var(--green);color:#fff;font-family:'Cinzel',serif;font-size:1.1rem;font-weight:600;cursor:pointer}
+  .btn:disabled{opacity:.6}
+  .msg{min-height:20px;text-align:center;color:#b23b3b;margin-top:10px;font-weight:600}
+  .alt{font-size:.95rem;color:var(--ink-soft);text-align:center;line-height:1.5}
+  .alt a{color:var(--green);font-weight:600}
+  .priv{font-size:.85rem;color:var(--ink-soft);text-align:center;margin-top:6px;line-height:1.4}
+  .ok{display:none;text-align:center}
+  .ok .ic{font-size:3rem}
+  .ok h2{font-family:'Cinzel',serif;color:var(--green-mid)}
+  .foot{text-align:center;color:var(--ink-soft);font-size:.8rem;margin-top:18px}
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#1c1a14; --card:#262318; --ink:#ece6d6; --ink-soft:#b3ab94; --line:#3a3526; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Devocional Bíblico 2027</h1>
+  <div class="sub">O ANO DO TESTEMUNHO</div>
+
+  <!-- TELA DE SUCESSO (após pagar) -->
+  <div class="card ok" id="ok">
+    <div class="ic">✅</div>
+    <h2>Pagamento recebido!</h2>
+    <p>Em instantes você receberá um e-mail com seu acesso.<br>Seu acesso já está sendo liberado para o e-mail que você usou.</p>
+    <a class="btn" style="display:inline-block;text-decoration:none" href="https://eneas-ena.github.io/devocional-vidas/">Abrir o Devocional</a>
+  </div>
+
+  <!-- FORMULÁRIO DE PAGAMENTO -->
+  <div id="form-area">
+    <div class="card">
+      <div class="preco">R$ 9,99<small>acesso ao Devocional 2027 — 365 dias</small></div>
+      <label for="nome">Seu nome</label>
+      <input id="nome" type="text" autocomplete="name" placeholder="Como você quer ser chamado(a)">
+      <label for="email">Seu e-mail</label>
+      <input id="email" type="email" autocomplete="email" placeholder="e-mail que você usará para entrar no app">
+      <label for="tel">WhatsApp (opcional)</label>
+      <input id="tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(00) 00000-0000">
+      <button class="btn" id="btn" onclick="pagar()">Pagar com Pix</button>
+      <div class="msg" id="msg"></div>
+      <div class="priv">🔒 Usamos seus dados apenas para liberar seu acesso e enviar o link. A Igreja Vidas não compartilha seus dados.</div>
+    </div>
+
+    <div class="card">
+      <div class="alt">
+        Prefere pagar manualmente?<br>
+        Faça o Pix para a chave <b>[SUA CHAVE PIX]</b> e envie o comprovante no WhatsApp
+        <a href="https://wa.me/55[SEU_NUMERO]" target="_blank" rel="noopener">[SEU WHATSAPP]</a>.<br>
+        Assim que recebermos, liberamos seu acesso.
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">Igreja Vidas · Devocional 2027 · v1.0</div>
+</div>
+
+<script>
+  /* ===== CONFIGURAÇÃO (já preenchida) ===== */
+  const SUPABASE_URL = 'https://mbfmuofxwurrmhjyyqit.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_TXzHJ6MVFsUeT1-uxkFR6A_w2tpG7vt';
+  const CRIAR_PAGAMENTO = SUPABASE_URL + '/functions/v1/criar-pagamento';
+
+  // mostra a tela de sucesso quando a pessoa volta do pagamento
+  if (new URLSearchParams(location.search).has('pago')) {
+    document.getElementById('form-area').style.display = 'none';
+    document.getElementById('ok').style.display = 'block';
+  }
+
+  async function pagar(){
+    const nome = document.getElementById('nome').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const telefone = document.getElementById('tel').value.trim();
+    const msg = document.getElementById('msg');
+    const btn = document.getElementById('btn');
+    msg.textContent = '';
+    if (!nome){ msg.textContent = 'Por favor, informe seu nome.'; return; }
+    if (!email || !email.includes('@')){ msg.textContent = 'Informe um e-mail válido.'; return; }
+    btn.disabled = true; btn.textContent = 'Gerando o Pix…';
+    try{
+      const r = await fetch(CRIAR_PAGAMENTO, {
+        method:'POST',
+        headers:{ 'Content-Type':'application/json', 'apikey':SUPABASE_KEY, 'Authorization':'Bearer '+SUPABASE_KEY },
+        body: JSON.stringify({ nome, email, telefone })
+      });
+      const data = await r.json().catch(()=>({}));
+      if (!r.ok || !data.url){ throw new Error(data.error || 'Não foi possível gerar o pagamento.'); }
+      location.href = data.url;   // vai para a página de pagamento do InfinitePay
+    }catch(e){
+      msg.textContent = e.message || 'Erro ao gerar o pagamento. Tente de novo.';
+      btn.disabled = false; btn.textContent = 'Pagar com Pix';
+    }
+  }
+</script>
+</body>
+</html>
