@@ -50,7 +50,7 @@
   <!-- FORMULÁRIO DE PAGAMENTO -->
   <div id="form-area">
     <div class="card">
-      <div class="preco">R$ 9,99<small>acesso ao Devocional 2027 — 365 dias</small></div>
+      <div class="preco"><span id="preco-txt">R$ 9,99</span><small>acesso ao Devocional 2027 — 365 dias</small></div>
       <label for="nome">Seu nome</label>
       <input id="nome" type="text" autocomplete="name" placeholder="Como você quer ser chamado(a)">
       <label for="email">Seu e-mail</label>
@@ -63,10 +63,10 @@
     </div>
 
     <div class="card">
-      <div class="alt">
+      <div class="alt" id="manual-area">
         Prefere pagar manualmente?<br>
-        Faça o Pix para a chave <b>[SUA CHAVE PIX]</b> e envie o comprovante no WhatsApp
-        <a href="https://wa.me/55[SEU_NUMERO]" target="_blank" rel="noopener">[SEU WHATSAPP]</a>.<br>
+        Faça o Pix para a chave <b id="pix-chave">—</b> e envie o comprovante no
+        <a id="zap-link" href="#" target="_blank" rel="noopener" style="display:none">WhatsApp</a>.<br>
         Assim que recebermos, liberamos seu acesso.
       </div>
     </div>
@@ -80,6 +80,22 @@
   const SUPABASE_URL = 'https://mbfmuofxwurrmhjyyqit.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_TXzHJ6MVFsUeT1-uxkFR6A_w2tpG7vt';
   const CRIAR_PAGAMENTO = SUPABASE_URL + '/functions/v1/criar-pagamento';
+
+  // lê preço, Pix e WhatsApp da configuração (editável no Admin do app)
+  async function carregarConfig(){
+    try{
+      const r = await fetch(SUPABASE_URL + '/rest/v1/configuracoes?select=chave,valor', {
+        headers:{ 'apikey':SUPABASE_KEY, 'Authorization':'Bearer '+SUPABASE_KEY }
+      });
+      const rows = await r.json();
+      const c = {}; (rows||[]).forEach(x => c[x.chave] = x.valor);
+      if (c.preco_centavos) document.getElementById('preco-txt').textContent = 'R$ ' + (Number(c.preco_centavos)/100).toFixed(2).replace('.', ',');
+      document.getElementById('pix-chave').textContent = c.pix_chave || '—';
+      const zap = (c.whatsapp_numero || '').replace(/\D/g,'');
+      if (zap){ const l = document.getElementById('zap-link'); l.href = 'https://wa.me/' + zap; l.style.display = 'inline'; }
+    }catch(e){}
+  }
+  carregarConfig();
 
   // mostra a tela de sucesso quando a pessoa volta do pagamento
   if (new URLSearchParams(location.search).has('pago')) {
