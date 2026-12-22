@@ -273,9 +273,25 @@ textarea.inp{resize:vertical;min-height:70px;line-height:1.4}
       <div id="li-pass2-field" class="field" style="display:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><input id="li-pass2" type="password" placeholder="Confirme a senha" autocomplete="new-password"></div>
       <div class="li-msg" id="li-msg"></div>
       <button class="btn btn-primary" id="li-btn" onclick="submitAuth()">Entrar</button>
+      <div id="li-forgot" style="text-align:center;margin-top:12px"><b onclick="esqueciSenha()" style="color:var(--green-mid);cursor:pointer;font-size:.98rem">Esqueci minha senha</b></div>
       <div class="or">OU</div>
       <button class="btn btn-social" onclick="doGoogle()"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.5 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-2 3.2-4.8 3.2-7.9z"/><path fill="#34A853" d="M12 23c2.9 0 5.4-1 7.2-2.6l-3.6-2.7c-1 .7-2.3 1-3.6 1-2.8 0-5.1-1.9-6-4.4H2.3v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M6 14.3a6.6 6.6 0 0 1 0-4.2V7.3H2.3a11 11 0 0 0 0 9.8L6 14.3z"/><path fill="#EA4335" d="M12 5.5c1.6 0 3 .5 4.1 1.6l3.1-3.1A11 11 0 0 0 2.3 7.3L6 10.1c.9-2.6 3.2-4.6 6-4.6z"/></svg> Continuar com Google</button>
       <div class="li-toggle" id="li-toggle">Não tem conta? <b onclick="toggleMode()">Cadastre-se</b></div>
+    </div>
+  </section>
+
+  <!-- NOVA SENHA (redefinição) -->
+  <section class="screen" id="reset">
+    <div class="status"><span>9:41</span><span class="icons">▪ ▪ ▪ ◵ 🔋</span></div>
+    <div class="scroll">
+      <div class="logo-mark">✟</div>
+      <div class="welcome">Criar nova senha</div>
+      <div class="brand" style="font-size:1.6rem">Devocional</div>
+      <div id="rs-sub" style="text-align:center;color:var(--ink-soft);font-size:1.05rem;margin:6px 0 20px">Digite sua nova senha abaixo</div>
+      <div class="field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><input id="rs-pass" type="password" placeholder="Nova senha (mín. 6)" autocomplete="new-password"></div>
+      <div class="field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><input id="rs-pass2" type="password" placeholder="Confirme a nova senha" autocomplete="new-password"></div>
+      <div class="li-msg" id="rs-msg"></div>
+      <button class="btn btn-primary" id="rs-btn" onclick="salvarNovaSenha()">Salvar nova senha</button>
     </div>
   </section>
 
@@ -459,7 +475,7 @@ textarea.inp{resize:vertical;min-height:70px;line-height:1.4}
       <a onclick="closeDrawer();doUpdate()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg> Atualizar aplicativo</a>
       <a onclick="closeDrawer();doLogout()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg> Sair</a>
     </nav>
-    <div class="foot">Igreja Vidas · v<span id="foot-ver">1.8</span></div>
+    <div class="foot">Igreja Vidas · v<span id="foot-ver">1.9</span></div>
   </aside>
 
   <!-- BARRA DE ATUALIZAÇÃO -->
@@ -500,7 +516,7 @@ const MONTHS_PT=['janeiro','fevereiro','março','abril','maio','junho','julho','
 const MONTH_ABBR=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
 const DEFAULT_MONTHS=[{em:'🌱',t:'Um novo começo',r:'João 1:1-5'},{em:'❤️',t:'Amor que transforma',r:'1 João 4:7-11'},{em:'🌿',t:'Crescendo em Cristo',r:'Colossenses 2:6-7'},{em:'👑',t:'Propósitos do Reino',r:'Mateus 6:33'},{em:'🔥',t:'Avivamento',r:'Atos 2:1-4'},{em:'🕊️',t:'Paz que excede',r:'Filipenses 4:7'},{em:'💧',t:'Água viva',r:'João 4:14'},{em:'⚓',t:'Esperança firme',r:'Hebreus 6:19'},{em:'🌾',t:'Tempo de colheita',r:'Gálatas 6:9'},{em:'🛡️',t:'A armadura de Deus',r:'Efésios 6:11'},{em:'🙏',t:'Gratidão',r:'1 Tess. 5:18'},{em:'✨',t:'Emanuel conosco',r:'Mateus 1:23'}];
 
-const APP_VERSION='1.8';
+const APP_VERSION='1.9';
 const ANO_DEV=2027;   // ano do devocional (usado ao abrir um mês pela tela inicial)
 const DEV_INICIO=new Date(2027,0,1), DEV_FIM=new Date(2027,11,31,23,59,59);
 function hojeDev(){ const d=new Date(); d.setHours(0,0,0,0); if(d<DEV_INICIO) return new Date(2027,0,1); if(d>DEV_FIM) return new Date(2027,11,31); return d; }
@@ -523,9 +539,17 @@ function loading(on){document.getElementById('loader').classList.toggle('hide',!
     return;
   }
   sb=window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  const {data}=await sb.auth.getSession();
-  await handleSession(data.session);
-  sb.auth.onAuthStateChange((_e,s)=>{ if((s&&!session)||(!s&&session)) handleSession(s); });
+  // chegou pelo link de redefinição de senha? mostra a tela de nova senha
+  if(location.hash.includes('type=recovery')){
+    go('reset');
+  }else{
+    const {data}=await sb.auth.getSession();
+    await handleSession(data.session);
+  }
+  sb.auth.onAuthStateChange((_e,s)=>{
+    if(_e==='PASSWORD_RECOVERY'){ go('reset'); return; }
+    if((s&&!session)||(!s&&session)) handleSession(s);
+  });
 })();
 
 try{ document.getElementById('foot-ver').textContent=APP_VERSION; }catch(e){}
@@ -561,6 +585,7 @@ function setMode(on){
   signupMode=on;
   document.getElementById('li-name-field').style.display=on?'flex':'none';
   document.getElementById('li-pass2-field').style.display=on?'flex':'none';
+  document.getElementById('li-forgot').style.display=on?'none':'block';
   document.getElementById('li-btn').textContent=on?'Criar minha conta':'Entrar';
   document.getElementById('li-sub').textContent=on?'Crie sua conta para acessar o devocional':'Entre na sua conta';
   document.getElementById('li-pass').setAttribute('placeholder', on?'Crie uma senha (mín. 6)':'Senha');
@@ -595,6 +620,29 @@ async function submitAuth(){
     else if(m.includes('at least')||m.includes('6 char')) msg.textContent='A senha precisa ter ao menos 6 caracteres.';
     else msg.textContent=e.message||'Não foi possível continuar.';
   }finally{ btn.disabled=false; }
+}
+async function esqueciSenha(){
+  const email=document.getElementById('li-email').value.trim();
+  const msg=document.getElementById('li-msg');
+  if(!email||!email.includes('@')){ msg.style.color=''; msg.textContent='Digite seu e-mail no campo acima e toque novamente em "Esqueci minha senha".'; return; }
+  msg.style.color=''; msg.textContent='Enviando o link…';
+  const {error}=await sb.auth.resetPasswordForEmail(email,{ redirectTo: location.origin+location.pathname });
+  if(error){ msg.textContent='Não consegui enviar: '+error.message; }
+  else { msg.style.color='var(--green-mid)'; msg.textContent='Enviamos um link de redefinição para '+email+'. Confira seu e-mail (veja também o spam).'; }
+}
+async function salvarNovaSenha(){
+  const p1=document.getElementById('rs-pass').value, p2=document.getElementById('rs-pass2').value;
+  const msg=document.getElementById('rs-msg'), btn=document.getElementById('rs-btn');
+  if(p1.length<6){ msg.textContent='A senha precisa ter ao menos 6 caracteres.'; return; }
+  if(p1!==p2){ msg.textContent='As duas senhas não são iguais. Digite a mesma nos dois campos.'; return; }
+  btn.disabled=true; msg.style.color=''; msg.textContent='Salvando…';
+  const {error}=await sb.auth.updateUser({password:p1});
+  if(error){ msg.textContent='Erro ao salvar: '+error.message; btn.disabled=false; return; }
+  try{ history.replaceState(null,'',location.pathname); }catch(e){}
+  toast('Senha alterada! Você já está logado.');
+  const {data}=await sb.auth.getSession();
+  await handleSession(data.session);
+  btn.disabled=false;
 }
 async function doLogout(){ closeDrawer(); speechSynthesis.cancel(); me=null;isAdmin=false; await sb.auth.signOut(); session=null; go('login'); }
 async function doGoogle(){
