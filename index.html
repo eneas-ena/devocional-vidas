@@ -27,10 +27,10 @@
   --r:20px;--fs:1;
 }
 body.dark{
-  --green:#8a965a;--green-mid:#7c8850;--green-deep:#202517;--green-soft:#2c3320;
-  --cream:#191b14;--cream-2:#21241a;--card:#262a1d;--gold:#e0bd66;--gold-soft:#3a3622;
-  --ink:#ece8d8;--ink-soft:#a6a78c;--line:#363a28;
-  --shadow:0 10px 30px rgba(0,0,0,.35);--shadow-sm:0 4px 14px rgba(0,0,0,.3);
+  --green:#9fac6a;--green-mid:#8f9c5c;--green-deep:#2f3620;--green-soft:#374028;
+  --cream:#20231a;--cream-2:#2b2f22;--card:#333829;--gold:#e8c878;--gold-soft:#45402a;
+  --ink:#f1eee1;--ink-soft:#c3c3a8;--line:#4b5139;
+  --shadow:0 10px 30px rgba(0,0,0,.45);--shadow-sm:0 4px 14px rgba(0,0,0,.4);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -141,7 +141,7 @@ html,body{touch-action:manipulation}
 
 /* DEVOTIONAL */
 .dev-head{background:var(--green-deep);color:#fbf7ea;padding:calc(8px + env(safe-area-inset-top)) 18px 18px;flex-shrink:0}
-body.dark .dev-head{background:#11140b}
+body.dark .dev-head{background:#232a16}
 .dev-head .status,.dev-head .status .icons{color:#fbf7ea}
 .dev-top{display:flex;align-items:center;gap:10px;margin-top:2px}
 .dev-top .icon-btn{color:#fbf7ea}.dev-top .icon-btn:hover{background:rgba(255,255,255,.12)}
@@ -475,7 +475,7 @@ textarea.inp{resize:vertical;min-height:70px;line-height:1.4}
       <a onclick="closeDrawer();doUpdate()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg> Atualizar aplicativo</a>
       <a onclick="closeDrawer();doLogout()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg> Sair</a>
     </nav>
-    <div class="foot">Igreja Vidas · v<span id="foot-ver">2.0</span></div>
+    <div class="foot">Igreja Vidas · v<span id="foot-ver">2.1</span></div>
   </aside>
 
   <!-- BARRA DE ATUALIZAÇÃO -->
@@ -516,7 +516,7 @@ const MONTHS_PT=['janeiro','fevereiro','março','abril','maio','junho','julho','
 const MONTH_ABBR=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
 const DEFAULT_MONTHS=[{em:'🌱',t:'Um novo começo',r:'João 1:1-5'},{em:'❤️',t:'Amor que transforma',r:'1 João 4:7-11'},{em:'🌿',t:'Crescendo em Cristo',r:'Colossenses 2:6-7'},{em:'👑',t:'Propósitos do Reino',r:'Mateus 6:33'},{em:'🔥',t:'Avivamento',r:'Atos 2:1-4'},{em:'🕊️',t:'Paz que excede',r:'Filipenses 4:7'},{em:'💧',t:'Água viva',r:'João 4:14'},{em:'⚓',t:'Esperança firme',r:'Hebreus 6:19'},{em:'🌾',t:'Tempo de colheita',r:'Gálatas 6:9'},{em:'🛡️',t:'A armadura de Deus',r:'Efésios 6:11'},{em:'🙏',t:'Gratidão',r:'1 Tess. 5:18'},{em:'✨',t:'Emanuel conosco',r:'Mateus 1:23'}];
 
-const APP_VERSION='2.0';
+const APP_VERSION='2.1';
 const ANO_DEV=2027;   // ano do devocional (usado ao abrir um mês pela tela inicial)
 const DEV_INICIO=new Date(2027,0,1), DEV_FIM=new Date(2027,11,31,23,59,59);
 function hojeDev(){ const d=new Date(); d.setHours(0,0,0,0); if(d<DEV_INICIO) return new Date(2027,0,1); if(d>DEV_FIM) return new Date(2027,11,31); return d; }
